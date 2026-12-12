@@ -1,0 +1,593 @@
+{
+  "findings": [
+    {
+      "kind": "FRAMEWORK_BYPASS",
+      "severity": "CRITICAL",
+      "sinkApi": "DomSanitizer.bypassSecurityTrustHtml()",
+      "ruleId": "bypass.angular.trust-html",
+      "location": {
+        "filePath": "angular/profile.component.ts",
+        "line": 23,
+        "column": 24
+      },
+      "snippet": "this.sanitizer.bypassSecurityTrustHtml(raw)",
+      "origin": {
+        "sourceApi": "Angular ActivatedRoute queryParams",
+        "location": {
+          "filePath": "angular/profile.component.ts",
+          "line": 21,
+          "column": 17
+        },
+        "snippet": "this.route.snapshot.queryParams['bio']"
+      },
+      "message": "DomSanitizer.bypassSecurityTrustHtml() disables the framework's built-in XSS protection and receives dynamic untrusted data from Angular ActivatedRoute queryParams. Sanitize the value first or remove the bypass."
+    },
+    {
+      "kind": "DOM_XSS",
+      "severity": "CRITICAL",
+      "sinkApi": "innerHTML",
+      "ruleId": "dom.innerHTML",
+      "location": {
+        "filePath": "angular/profile.component.ts",
+        "line": 42,
+        "column": 5
+      },
+      "snippet": "el.innerHTML = '<span>' + id + '</span>'",
+      "origin": {
+        "sourceApi": "Angular paramMap.get()",
+        "location": {
+          "filePath": "angular/profile.component.ts",
+          "line": 39,
+          "column": 16
+        },
+        "snippet": "this.route.snapshot.paramMap.get('id')"
+      },
+      "message": "Untrusted data from Angular paramMap.get() reaches innerHTML without sanitization. Sanitize with DOMPurify.sanitize()/sanitize-html or use safe DOM APIs (textContent)."
+    },
+    {
+      "kind": "FRAMEWORK_BYPASS",
+      "severity": "MEDIUM",
+      "sinkApi": "DomSanitizer.bypassSecurityTrustUrl()",
+      "ruleId": "bypass.angular.trust-url",
+      "location": {
+        "filePath": "angular/profile.component.ts",
+        "line": 48,
+        "column": 24
+      },
+      "snippet": "this.sanitizer.bypassSecurityTrustUrl(redirect)",
+      "origin": {
+        "sourceApi": "Angular ActivatedRoute queryParams",
+        "location": {
+          "filePath": "angular/profile.component.ts",
+          "line": 46,
+          "column": 22
+        },
+        "snippet": "this.route.snapshot.queryParams['redirect']"
+      },
+      "message": "DomSanitizer.bypassSecurityTrustUrl() disables the framework's built-in XSS protection and receives dynamic untrusted data from Angular ActivatedRoute queryParams. Sanitize the value first or remove the bypass."
+    },
+    {
+      "kind": "FRAMEWORK_BYPASS",
+      "severity": "HIGH",
+      "sinkApi": "DomSanitizer.bypassSecurityTrustResourceUrl()",
+      "ruleId": "bypass.angular.trust-resource-url",
+      "location": {
+        "filePath": "angular/profile.component.ts",
+        "line": 54,
+        "column": 24
+      },
+      "snippet": "this.sanitizer.bypassSecurityTrustResourceUrl(resource)",
+      "origin": {
+        "sourceApi": "Angular ActivatedRoute queryParams",
+        "location": {
+          "filePath": "angular/profile.component.ts",
+          "line": 52,
+          "column": 22
+        },
+        "snippet": "this.route.snapshot.queryParams['resource']"
+      },
+      "message": "DomSanitizer.bypassSecurityTrustResourceUrl() disables the framework's built-in XSS protection and receives dynamic untrusted data from Angular ActivatedRoute queryParams. Sanitize the value first or remove the bypass."
+    },
+    {
+      "kind": "FRAMEWORK_BYPASS",
+      "severity": "CRITICAL",
+      "sinkApi": "DomSanitizer.bypassSecurityTrustScript()",
+      "ruleId": "bypass.angular.trust-script",
+      "location": {
+        "filePath": "angular/profile.component.ts",
+        "line": 60,
+        "column": 24
+      },
+      "snippet": "this.sanitizer.bypassSecurityTrustScript(script)",
+      "origin": {
+        "sourceApi": "Angular ActivatedRoute queryParams",
+        "location": {
+          "filePath": "angular/profile.component.ts",
+          "line": 58,
+          "column": 20
+        },
+        "snippet": "this.route.snapshot.queryParams['script']"
+      },
+      "message": "DomSanitizer.bypassSecurityTrustScript() disables the framework's built-in XSS protection and receives dynamic untrusted data from Angular ActivatedRoute queryParams. Sanitize the value first or remove the bypass."
+    },
+    {
+      "kind": "FRAMEWORK_BYPASS",
+      "severity": "LOW",
+      "sinkApi": "DomSanitizer.bypassSecurityTrustStyle()",
+      "ruleId": "bypass.angular.trust-style",
+      "location": {
+        "filePath": "angular/profile.component.ts",
+        "line": 66,
+        "column": 24
+      },
+      "snippet": "this.sanitizer.bypassSecurityTrustStyle(style)",
+      "origin": {
+        "sourceApi": "Angular ActivatedRoute queryParams",
+        "location": {
+          "filePath": "angular/profile.component.ts",
+          "line": 64,
+          "column": 19
+        },
+        "snippet": "this.route.snapshot.queryParams['style']"
+      },
+      "message": "DomSanitizer.bypassSecurityTrustStyle() disables the framework's built-in XSS protection and receives dynamic untrusted data from Angular ActivatedRoute queryParams. Sanitize the value first or remove the bypass."
+    },
+    {
+      "kind": "DOM_XSS",
+      "severity": "CRITICAL",
+      "sinkApi": "$(...).html()",
+      "ruleId": "jquery.html",
+      "location": {
+        "filePath": "jquery/widget.ts",
+        "line": 8,
+        "column": 3
+      },
+      "snippet": "$('#bio').html(bio)",
+      "origin": {
+        "sourceApi": "URL fragment (location.hash)",
+        "location": {
+          "filePath": "jquery/widget.ts",
+          "line": 6,
+          "column": 15
+        },
+        "snippet": "location.hash"
+      },
+      "message": "Untrusted data from URL fragment (location.hash) reaches $(...).html() without sanitization. Sanitize with DOMPurify.sanitize()/sanitize-html or use safe DOM APIs (textContent)."
+    },
+    {
+      "kind": "FRAMEWORK_BYPASS",
+      "severity": "CRITICAL",
+      "sinkApi": "dangerouslySetInnerHTML",
+      "ruleId": "bypass.react.dangerously-set-inner-html",
+      "location": {
+        "filePath": "react/Profile.tsx",
+        "line": 9,
+        "column": 10
+      },
+      "snippet": "dangerouslySetInnerHTML={{ __html: bio }}",
+      "origin": {
+        "sourceApi": "URL query string (location.search)",
+        "location": {
+          "filePath": "react/Profile.tsx",
+          "line": 6,
+          "column": 35
+        },
+        "snippet": "location.search"
+      },
+      "message": "dangerouslySetInnerHTML receives untrusted data from URL query string (location.search) without sanitization. Wrap the value with DOMPurify.sanitize()."
+    },
+    {
+      "kind": "DOM_XSS",
+      "severity": "CRITICAL",
+      "sinkApi": "innerHTML",
+      "ruleId": "dom.innerHTML",
+      "location": {
+        "filePath": "vanilla/app.ts",
+        "line": 9,
+        "column": 3
+      },
+      "snippet": "document.getElementById('greet')!.innerHTML = `<h1>Hello ${name}</h1>`",
+      "origin": {
+        "sourceApi": "URL query string (location.search)",
+        "location": {
+          "filePath": "vanilla/app.ts",
+          "line": 5,
+          "column": 38
+        },
+        "snippet": "location.search"
+      },
+      "message": "Untrusted data from URL query string (location.search) reaches innerHTML without sanitization. Sanitize with DOMPurify.sanitize()/sanitize-html or use safe DOM APIs (textContent)."
+    },
+    {
+      "kind": "DOM_XSS",
+      "severity": "CRITICAL",
+      "sinkApi": "document.write()",
+      "ruleId": "dom.document.write",
+      "location": {
+        "filePath": "vanilla/app.ts",
+        "line": 24,
+        "column": 3
+      },
+      "snippet": "document.write('<p>Came from: ' + ref + '</p>')",
+      "origin": {
+        "sourceApi": "Referrer header (document.referrer)",
+        "location": {
+          "filePath": "vanilla/app.ts",
+          "line": 22,
+          "column": 15
+        },
+        "snippet": "document.referrer"
+      },
+      "message": "Untrusted data from Referrer header (document.referrer) reaches document.write() without sanitization. Sanitize with DOMPurify.sanitize()/sanitize-html or use safe DOM APIs (textContent)."
+    },
+    {
+      "kind": "DOM_XSS",
+      "severity": "CRITICAL",
+      "sinkApi": "insertAdjacentHTML()",
+      "ruleId": "dom.insertAdjacentHTML",
+      "location": {
+        "filePath": "vanilla/app.ts",
+        "line": 32,
+        "column": 3
+      },
+      "snippet": "document.body.insertAdjacentHTML('beforeend', banner + '</div>')",
+      "origin": {
+        "sourceApi": "URL fragment (location.hash)",
+        "location": {
+          "filePath": "vanilla/app.ts",
+          "line": 28,
+          "column": 20
+        },
+        "snippet": "location.hash"
+      },
+      "message": "Untrusted data from URL fragment (location.hash) reaches insertAdjacentHTML() without sanitization. Sanitize with DOMPurify.sanitize()/sanitize-html or use safe DOM APIs (textContent)."
+    },
+    {
+      "kind": "DOM_XSS",
+      "severity": "CRITICAL",
+      "sinkApi": "outerHTML",
+      "ruleId": "dom.outerHTML",
+      "location": {
+        "filePath": "vanilla/dom-sinks.ts",
+        "line": 10,
+        "column": 3
+      },
+      "snippet": "card.outerHTML = `<div>${path}</div>`",
+      "origin": {
+        "sourceApi": "URL path (location.pathname)",
+        "location": {
+          "filePath": "vanilla/dom-sinks.ts",
+          "line": 7,
+          "column": 16
+        },
+        "snippet": "location.pathname"
+      },
+      "message": "Untrusted data from URL path (location.pathname) reaches outerHTML without sanitization. Sanitize with DOMPurify.sanitize()/sanitize-html or use safe DOM APIs (textContent)."
+    },
+    {
+      "kind": "DOM_XSS",
+      "severity": "CRITICAL",
+      "sinkApi": "document.writeln()",
+      "ruleId": "dom.document.writeln",
+      "location": {
+        "filePath": "vanilla/dom-sinks.ts",
+        "line": 16,
+        "column": 3
+      },
+      "snippet": "document.writeln('<p>' + url + '</p>')",
+      "origin": {
+        "sourceApi": "Document URL (document.URL)",
+        "location": {
+          "filePath": "vanilla/dom-sinks.ts",
+          "line": 14,
+          "column": 15
+        },
+        "snippet": "document.URL"
+      },
+      "message": "Untrusted data from Document URL (document.URL) reaches document.writeln() without sanitization. Sanitize with DOMPurify.sanitize()/sanitize-html or use safe DOM APIs (textContent)."
+    },
+    {
+      "kind": "DOM_XSS",
+      "severity": "CRITICAL",
+      "sinkApi": "Range.createContextualFragment()",
+      "ruleId": "dom.range.createContextualFragment",
+      "location": {
+        "filePath": "vanilla/dom-sinks.ts",
+        "line": 23,
+        "column": 3
+      },
+      "snippet": "range.createContextualFragment(cookie)",
+      "origin": {
+        "sourceApi": "Cookies (document.cookie)",
+        "location": {
+          "filePath": "vanilla/dom-sinks.ts",
+          "line": 20,
+          "column": 18
+        },
+        "snippet": "document.cookie"
+      },
+      "message": "Untrusted data from Cookies (document.cookie) reaches Range.createContextualFragment() without sanitization. Sanitize with DOMPurify.sanitize()/sanitize-html or use safe DOM APIs (textContent)."
+    },
+    {
+      "kind": "DOM_XSS",
+      "severity": "HIGH",
+      "sinkApi": "iframe.srcdoc",
+      "ruleId": "dom.iframe.srcdoc",
+      "location": {
+        "filePath": "vanilla/dom-sinks.ts",
+        "line": 30,
+        "column": 3
+      },
+      "snippet": "iframe.srcdoc = payload",
+      "origin": {
+        "sourceApi": "Window name (window.name)",
+        "location": {
+          "filePath": "vanilla/dom-sinks.ts",
+          "line": 27,
+          "column": 19
+        },
+        "snippet": "window.name"
+      },
+      "message": "Untrusted data from Window name (window.name) reaches iframe.srcdoc without sanitization. Sanitize with DOMPurify.sanitize()/sanitize-html or use safe DOM APIs (textContent)."
+    },
+    {
+      "kind": "DOM_XSS",
+      "severity": "MEDIUM",
+      "sinkApi": "location.href",
+      "ruleId": "dom.location.href",
+      "location": {
+        "filePath": "vanilla/dom-sinks.ts",
+        "line": 36,
+        "column": 3
+      },
+      "snippet": "location.href = target",
+      "origin": {
+        "sourceApi": "localStorage.getItem()",
+        "location": {
+          "filePath": "vanilla/dom-sinks.ts",
+          "line": 34,
+          "column": 18
+        },
+        "snippet": "localStorage.getItem('redirect')"
+      },
+      "message": "Untrusted data from localStorage.getItem() reaches location.href without sanitization. Sanitize with DOMPurify.sanitize()/sanitize-html or use safe DOM APIs (textContent)."
+    },
+    {
+      "kind": "DOM_XSS",
+      "severity": "MEDIUM",
+      "sinkApi": "location.assign()",
+      "ruleId": "dom.location.assign",
+      "location": {
+        "filePath": "vanilla/dom-sinks.ts",
+        "line": 42,
+        "column": 3
+      },
+      "snippet": "location.assign(target)",
+      "origin": {
+        "sourceApi": "sessionStorage.getItem()",
+        "location": {
+          "filePath": "vanilla/dom-sinks.ts",
+          "line": 40,
+          "column": 18
+        },
+        "snippet": "sessionStorage.getItem('next')"
+      },
+      "message": "Untrusted data from sessionStorage.getItem() reaches location.assign() without sanitization. Sanitize with DOMPurify.sanitize()/sanitize-html or use safe DOM APIs (textContent)."
+    },
+    {
+      "kind": "DOM_XSS",
+      "severity": "MEDIUM",
+      "sinkApi": "location.replace()",
+      "ruleId": "dom.location.replace",
+      "location": {
+        "filePath": "vanilla/dom-sinks.ts",
+        "line": 48,
+        "column": 3
+      },
+      "snippet": "location.replace(fragment)",
+      "origin": {
+        "sourceApi": "URL fragment (location.hash)",
+        "location": {
+          "filePath": "vanilla/dom-sinks.ts",
+          "line": 46,
+          "column": 20
+        },
+        "snippet": "location.hash"
+      },
+      "message": "Untrusted data from URL fragment (location.hash) reaches location.replace() without sanitization. Sanitize with DOMPurify.sanitize()/sanitize-html or use safe DOM APIs (textContent)."
+    },
+    {
+      "kind": "DOM_XSS",
+      "severity": "CRITICAL",
+      "sinkApi": "eval()",
+      "ruleId": "dom.eval",
+      "location": {
+        "filePath": "vanilla/dom-sinks.ts",
+        "line": 54,
+        "column": 3
+      },
+      "snippet": "eval(expr)",
+      "origin": {
+        "sourceApi": "URL fragment (location.hash)",
+        "location": {
+          "filePath": "vanilla/dom-sinks.ts",
+          "line": 52,
+          "column": 16
+        },
+        "snippet": "location.hash"
+      },
+      "message": "Untrusted data from URL fragment (location.hash) reaches eval() without sanitization. Sanitize with DOMPurify.sanitize()/sanitize-html or use safe DOM APIs (textContent)."
+    },
+    {
+      "kind": "DOM_XSS",
+      "severity": "HIGH",
+      "sinkApi": "setTimeout()",
+      "ruleId": "dom.setTimeout.string",
+      "location": {
+        "filePath": "vanilla/dom-sinks.ts",
+        "line": 60,
+        "column": 3
+      },
+      "snippet": "setTimeout(code as unknown as TimerHandler, 1000)",
+      "origin": {
+        "sourceApi": "URL fragment (location.hash)",
+        "location": {
+          "filePath": "vanilla/dom-sinks.ts",
+          "line": 58,
+          "column": 16
+        },
+        "snippet": "location.hash"
+      },
+      "message": "Untrusted data from URL fragment (location.hash) reaches setTimeout() without sanitization. Sanitize with DOMPurify.sanitize()/sanitize-html or use safe DOM APIs (textContent)."
+    },
+    {
+      "kind": "DOM_XSS",
+      "severity": "HIGH",
+      "sinkApi": "setInterval()",
+      "ruleId": "dom.setInterval.string",
+      "location": {
+        "filePath": "vanilla/dom-sinks.ts",
+        "line": 66,
+        "column": 3
+      },
+      "snippet": "setInterval(code as unknown as TimerHandler, 5000)",
+      "origin": {
+        "sourceApi": "Cookies (document.cookie)",
+        "location": {
+          "filePath": "vanilla/dom-sinks.ts",
+          "line": 64,
+          "column": 16
+        },
+        "snippet": "document.cookie"
+      },
+      "message": "Untrusted data from Cookies (document.cookie) reaches setInterval() without sanitization. Sanitize with DOMPurify.sanitize()/sanitize-html or use safe DOM APIs (textContent)."
+    },
+    {
+      "kind": "DOM_XSS",
+      "severity": "CRITICAL",
+      "sinkApi": "new Function()",
+      "ruleId": "dom.function.constructor",
+      "location": {
+        "filePath": "vanilla/dom-sinks.ts",
+        "line": 72,
+        "column": 3
+      },
+      "snippet": "new Function(body)",
+      "origin": {
+        "sourceApi": "URL query string (location.search)",
+        "location": {
+          "filePath": "vanilla/dom-sinks.ts",
+          "line": 70,
+          "column": 16
+        },
+        "snippet": "location.search"
+      },
+      "message": "Untrusted data from URL query string (location.search) reaches new Function() without sanitization. Sanitize with DOMPurify.sanitize()/sanitize-html or use safe DOM APIs (textContent)."
+    },
+    {
+      "kind": "DOM_XSS",
+      "severity": "CRITICAL",
+      "sinkApi": "setAttribute(event handler)",
+      "ruleId": "dom.setAttribute.eventHandler",
+      "location": {
+        "filePath": "vanilla/dom-sinks.ts",
+        "line": 79,
+        "column": 3
+      },
+      "snippet": "btn.setAttribute('onclick', handler)",
+      "origin": {
+        "sourceApi": "URL fragment (location.hash)",
+        "location": {
+          "filePath": "vanilla/dom-sinks.ts",
+          "line": 76,
+          "column": 19
+        },
+        "snippet": "location.hash"
+      },
+      "message": "Untrusted data from URL fragment (location.hash) reaches setAttribute(event handler) without sanitization. Sanitize with DOMPurify.sanitize()/sanitize-html or use safe DOM APIs (textContent)."
+    },
+    {
+      "kind": "DOM_XSS",
+      "severity": "HIGH",
+      "sinkApi": "script.src",
+      "ruleId": "dom.script.src",
+      "location": {
+        "filePath": "vanilla/dom-sinks.ts",
+        "line": 86,
+        "column": 3
+      },
+      "snippet": "scriptEl.src = src",
+      "origin": {
+        "sourceApi": "Referrer header (document.referrer)",
+        "location": {
+          "filePath": "vanilla/dom-sinks.ts",
+          "line": 83,
+          "column": 15
+        },
+        "snippet": "document.referrer"
+      },
+      "message": "Untrusted data from Referrer header (document.referrer) reaches script.src without sanitization. Sanitize with DOMPurify.sanitize()/sanitize-html or use safe DOM APIs (textContent)."
+    },
+    {
+      "kind": "DOM_XSS",
+      "severity": "CRITICAL",
+      "sinkApi": "innerHTML",
+      "ruleId": "dom.innerHTML",
+      "location": {
+        "filePath": "vue/Widget.ts",
+        "line": 9,
+        "column": 5
+      },
+      "snippet": "el.innerHTML = msg",
+      "origin": {
+        "sourceApi": "Vue Router route.query",
+        "location": {
+          "filePath": "vue/Widget.ts",
+          "line": 6,
+          "column": 17
+        },
+        "snippet": "this.$route.query.msg"
+      },
+      "message": "Untrusted data from Vue Router route.query reaches innerHTML without sanitization. Sanitize with DOMPurify.sanitize()/sanitize-html or use safe DOM APIs (textContent)."
+    },
+    {
+      "kind": "FRAMEWORK_BYPASS",
+      "severity": "CRITICAL",
+      "sinkApi": "v-html",
+      "ruleId": "vue.v-html",
+      "location": {
+        "filePath": "vue/Widget.vue",
+        "line": 11,
+        "column": 19
+      },
+      "snippet": "<span v-html=\"bio\"></span>",
+      "origin": {
+        "sourceApi": "URL fragment (location.hash)",
+        "location": {
+          "filePath": "vue/Widget.vue",
+          "line": 4,
+          "column": 13
+        },
+        "snippet": "window.location.hash"
+      },
+      "message": "v-html receives untrusted data from URL fragment (location.hash) without sanitization. Sanitize with DOMPurify.sanitize()/sanitize-html or use safe DOM APIs (v-text/{{ }})."
+    }
+  ],
+  "summary": {
+    "filesScanned": 7,
+    "totalFindings": 26,
+    "findingsByKind": {
+      "FRAMEWORK_BYPASS": 7,
+      "DOM_XSS": 19
+    },
+    "findingsBySeverity": {
+      "CRITICAL": 16,
+      "MEDIUM": 4,
+      "HIGH": 5,
+      "LOW": 1
+    },
+    "suppressedCount": 1,
+    "sanitizedFlowsCount": 6,
+    "durationMs": 33
+  }
+}

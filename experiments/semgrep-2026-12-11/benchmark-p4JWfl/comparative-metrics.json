@@ -1,0 +1,39 @@
+{
+  "benchmark": {
+    "total": 35,
+    "vulnerable": 26,
+    "safe": 9
+  },
+  "analyzer": {
+    "rawFindings": 26,
+    "uniqueFindings": 26,
+    "duplicates": 0,
+    "tp": 26,
+    "fp": 0,
+    "tn": 9,
+    "fn": 0,
+    "precision": 100,
+    "recall": 100,
+    "specificity": 100,
+    "f1": 100,
+    "accuracy": 100,
+    "outsideBenchmark": []
+  },
+  "semgrep": {
+    "rawFindings": 24,
+    "uniqueFindings": 15,
+    "duplicates": 9,
+    "tp": 10,
+    "fp": 4,
+    "tn": 5,
+    "fn": 16,
+    "precision": 71.43,
+    "recall": 38.46,
+    "specificity": 55.56,
+    "f1": 50,
+    "accuracy": 42.86,
+    "outsideBenchmark": [
+      "vanilla/app.ts:43"
+    ]
+  }
+}

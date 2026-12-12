@@ -1,0 +1,41 @@
+# Vendor / fixture exclusion manifest for run-corpus.sh
+#
+# Format:  <project-dir-name> <path-relative-to-project>
+# Lines starting with # and blank lines are ignored.
+#
+# Each listed path is shadowed by an empty read-only bind mount inside the
+# container, so the analyzer genuinely never walks it — filesScanned and
+# durationMs reflect the exclusion, it is not a post-hoc filter.
+#
+# Two categories, per the evaluation criteria:
+#   (1) third-party libraries committed into the repo
+#   (2) test/benchmark fixtures (input data, not project code)
+#
+# Deliberately NOT excluded: juice-shop's data/static/codefixes (didactic
+# vulnerability exercises), examples/ and docs/ — those are the project's
+# own content and stay in scope.
+#
+# Note: the analyzer already skips node_modules, dist, build, .git,
+# coverage and out on its own (Analyzer.ts IGNORED_DIRECTORIES), so those
+# never need to be listed here.
+
+# --- third-party libraries ---
+NodeGoat    app/assets/vendor
+dvna        public/assets
+juice-shop  frontend/src/assets/private
+next.js     packages/next/src/compiled
+prettier    .yarn
+
+etherpad-lite      src/static/vendor
+etherpad-lite      src/static/js/vendors
+vue-element-admin  src/vendor
+# backbone, firebug-lite, json-js e underscore commitados no repo do lodash
+lodash             vendor
+
+# --- test / benchmark fixtures ---
+eslint      tests/bench
+eslint      tests/performance
+next.js     turbopack/crates/turbopack-ecmascript/tests
+mermaid     cypress/platform
+express     test/fixtures
+winston     test/fixtures

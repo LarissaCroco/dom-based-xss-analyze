@@ -1,0 +1,217 @@
+{
+  "experiment": "Comparacao complementar SAST - dezembro de 2026",
+  "registeredAt": "2026-12-11T18:48:39.673Z",
+  "analyzer": {
+    "commit": "8d347eee09eac0fc069a095c3b424b57c3afcc8a",
+    "image": "sast-xss:node22-validation",
+    "imageId": "cc717c8b46c49b9cff751ce6fd2704a910c147d098df46250f9f99050c082d17"
+  },
+  "semgrep": {
+    "version": "1.189.0",
+    "engine": "Community Edition",
+    "image": "docker.io/semgrep/semgrep:1.189.0-nonroot",
+    "imageId": "46267da5d5746ab609f14970a53fe728f71d78cd4db7feba258f9f369dac2a57",
+    "digest": "sha256:41b928b33e0b237e63e5f53495df7663f7c1dab53771df60740d892724363493",
+    "rulesCommit": "8eb1ac1eaf0926a8b0434a68552f74edcda40db4",
+    "selectedRules": [
+      "javascript/browser/security/dom-based-xss.yaml",
+      "javascript/browser/security/insecure-innerhtml.yaml",
+      "javascript/browser/security/eval-detected.yaml",
+      "javascript/lang/security/detect-eval-with-expression.yaml",
+      "typescript/react/security/audit/react-dangerouslysetinnerhtml.yaml",
+      "javascript/vue/security/audit/xss/templates/avoid-v-html.yaml",
+      "typescript/angular/security/audit/angular-domsanitizer.yaml",
+      "javascript/browser/security/insecure-document-method.yaml",
+      "javascript/jquery/security/audit/jquery-insecure-method.yaml",
+      "javascript/jquery/security/audit/jquery-insecure-selector.yaml",
+      "javascript/jquery/security/audit/prohibit-jquery-html.yaml",
+      "typescript/react/security/audit/react-unsanitized-method.yaml",
+      "typescript/react/security/audit/react-unsanitized-property.yaml",
+      "javascript/browser/security/open-redirect-from-function.yaml",
+      "javascript/browser/security/open-redirect.yaml"
+    ]
+  },
+  "metrics": {
+    "benchmark": {
+      "total": 35,
+      "vulnerable": 26,
+      "safe": 9
+    },
+    "analyzer": {
+      "rawFindings": 26,
+      "uniqueFindings": 26,
+      "duplicates": 0,
+      "tp": 26,
+      "fp": 0,
+      "tn": 9,
+      "fn": 0,
+      "precision": 100,
+      "recall": 100,
+      "specificity": 100,
+      "f1": 100,
+      "accuracy": 100,
+      "outsideBenchmark": []
+    },
+    "semgrep": {
+      "rawFindings": 24,
+      "uniqueFindings": 15,
+      "duplicates": 9,
+      "tp": 10,
+      "fp": 4,
+      "tn": 5,
+      "fn": 16,
+      "precision": 71.43,
+      "recall": 38.46,
+      "specificity": 55.56,
+      "f1": 50,
+      "accuracy": 42.86,
+      "outsideBenchmark": [
+        "vanilla/app.ts:43"
+      ]
+    }
+  },
+  "timing": {
+    "unit": "seconds",
+    "measurements": [
+      {
+        "round": 1,
+        "tool": "semgrep",
+        "seconds": 2.589463,
+        "findings": 24,
+        "exitCode": 0
+      },
+      {
+        "round": 1,
+        "tool": "analyzer",
+        "seconds": 0.356483,
+        "findings": 26,
+        "exitCode": 1
+      },
+      {
+        "round": 2,
+        "tool": "analyzer",
+        "seconds": 0.354797,
+        "findings": 26,
+        "exitCode": 1
+      },
+      {
+        "round": 2,
+        "tool": "semgrep",
+        "seconds": 2.274789,
+        "findings": 24,
+        "exitCode": 0
+      },
+      {
+        "round": 3,
+        "tool": "semgrep",
+        "seconds": 2.296837,
+        "findings": 24,
+        "exitCode": 0
+      },
+      {
+        "round": 3,
+        "tool": "analyzer",
+        "seconds": 0.346785,
+        "findings": 26,
+        "exitCode": 1
+      },
+      {
+        "round": 4,
+        "tool": "analyzer",
+        "seconds": 0.335882,
+        "findings": 26,
+        "exitCode": 1
+      },
+      {
+        "round": 4,
+        "tool": "semgrep",
+        "seconds": 2.288783,
+        "findings": 24,
+        "exitCode": 0
+      },
+      {
+        "round": 5,
+        "tool": "semgrep",
+        "seconds": 2.342636,
+        "findings": 24,
+        "exitCode": 0
+      },
+      {
+        "round": 5,
+        "tool": "analyzer",
+        "seconds": 0.349067,
+        "findings": 26,
+        "exitCode": 1
+      }
+    ],
+    "analyzer": {
+      "repetitions": 5,
+      "mean": 0.3486028,
+      "median": 0.349067,
+      "sampleStdDev": 0.008151752829913319,
+      "min": 0.335882,
+      "max": 0.356483
+    },
+    "semgrep": {
+      "repetitions": 5,
+      "mean": 2.3585016000000003,
+      "median": 2.296837,
+      "sampleStdDev": 0.1315920695095262,
+      "min": 2.274789,
+      "max": 2.589463
+    }
+  },
+  "sha256": {
+    "rules/javascript/browser/security/dom-based-xss.yaml": "d34055a348ee0d5e6f5587825bd14c9546997550e624e3966e5ef8438f86381d",
+    "rules/javascript/browser/security/eval-detected.yaml": "356589363d16cda8bd2ca1d296ce2b6953105ee4c751ddbbc9bcde5849341811",
+    "rules/javascript/browser/security/insecure-document-method.yaml": "c2071baab4896cb66b3337ef2d901c9c772a6cbcfd4b2c942efb74ee0be3b7f3",
+    "rules/javascript/browser/security/insecure-innerhtml.yaml": "3f2854f92c3c8a1ba3a107a140a5b31789650851be57586fd21a409e129193e4",
+    "rules/javascript/browser/security/open-redirect-from-function.yaml": "6afe3ff95252261c3f3502bda97921193e821a6931119f945fa30aae3c122b8d",
+    "rules/javascript/browser/security/open-redirect.yaml": "896332cf7d17f4ccea855006baebfddd83ccf90e07315958bb62bbc2916950f4",
+    "rules/javascript/jquery/security/audit/jquery-insecure-method.yaml": "37b93e45c77cab72365d6bf36486dc0946759d91e30bf566c40b318566285737",
+    "rules/javascript/jquery/security/audit/jquery-insecure-selector.yaml": "0bf767dc6a3b85005d4bbf0157e2bac8051a5b8947660ed262b7755b67073726",
+    "rules/javascript/jquery/security/audit/prohibit-jquery-html.yaml": "44b5bdb44dc29f9086defe4a247744926f93314f638280845e9ad32135f488d1",
+    "rules/javascript/lang/security/detect-eval-with-expression.yaml": "3b8fe2524b094c72c34aaa6d21b0408ffdac2471a335125cf726993253777951",
+    "rules/javascript/vue/security/audit/xss/templates/avoid-v-html.yaml": "bc439da93c3291d1745b2a9ef8c77d388186284e1a8f7ac28153e3e18757c48e",
+    "rules/typescript/angular/security/audit/angular-domsanitizer.yaml": "6d76a4427ad54a224d6e0e529be01ecab0c6f5588d1dd7066af3f4762215fc18",
+    "rules/typescript/react/security/audit/react-dangerouslysetinnerhtml.yaml": "794094512be7f7dcaa49a4b1edf621dbdf1f984b4f29ab09a23538c0e59c2136",
+    "rules/typescript/react/security/audit/react-unsanitized-method.yaml": "c774bae09d1b0d8c4c12c32436f4dad6d93a590f9cfbd159bc2ab2416054d273",
+    "rules/typescript/react/security/audit/react-unsanitized-property.yaml": "0dc00b10abae599731f0c4f56c9efc64cf2469dfa4cc0d562ca6a3a0581be59d",
+    "benchmark-p4JWfl/analyzer-execution.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "benchmark-p4JWfl/analyzer-exit-code.txt": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+    "benchmark-p4JWfl/analyzer-results.json": "b158b1c8a7875ef3352344602fb499ac21544f78f0c186e6646025031a8d1327",
+    "benchmark-p4JWfl/comparative-metrics.json": "13bdf9a5b3fc19feecae307efb1ccae2a3410d296f51d13311e1f0641e7039bd",
+    "benchmark-p4JWfl/examples/angular/profile.component.ts": "ed6a20c013243f6ffc9d31596055602bd871b3e6e79f944c1d90864ff4046b35",
+    "benchmark-p4JWfl/examples/jquery/widget.ts": "a210e3adfe4a53faa187786dc0d7e75fdc4033d7a443f131c7ed14024f3ef97f",
+    "benchmark-p4JWfl/examples/react/Profile.tsx": "7c080f9edb62ecb42e805b2184dc35a9831a40011f42f6319b890619c4d837a0",
+    "benchmark-p4JWfl/examples/vanilla/app.ts": "a58e7d2496c1383b1585dd6755c60fae3b9fae9c8132509df4975a250dee4dc4",
+    "benchmark-p4JWfl/examples/vanilla/dom-sinks.ts": "7ed9df2faec614540beae3da6729dece4676ffab54227fb7e8b131b4a178e5e9",
+    "benchmark-p4JWfl/examples/vue/Widget.ts": "a9ddf2f5580ca7b73bde39ddacbb69f0c703644593a7405a7a8ad87008df76fa",
+    "benchmark-p4JWfl/examples/vue/Widget.vue": "edda3b765a023c03cda3999231a4fe42f8bf95a1d8427275a58abd1d23bfb077",
+    "benchmark-p4JWfl/exit-code.txt": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "benchmark-p4JWfl/semgrep-execution.log": "3191e9d61249cf5df537ec5fc479a9d0bfa32592b5e69094caa887ff265ec716",
+    "benchmark-p4JWfl/semgrep-results.json": "cc9984bd6b96c9a7344f348434b10605e2f9cb48d8e862dc292f65b555eeb154",
+    "benchmark-p4JWfl/timing-vFbHbE/1-analyzer.json": "c6a79d7453367d3fd8b9bb6c8d12bec2e27eb097d9423da1d6b154f212eb52d0",
+    "benchmark-p4JWfl/timing-vFbHbE/1-analyzer.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "benchmark-p4JWfl/timing-vFbHbE/1-semgrep.json": "1cc35fcc103c95e464f3c3f95fc909a9fa5df6f8938c66ba222cd9a243e79e92",
+    "benchmark-p4JWfl/timing-vFbHbE/1-semgrep.log": "3191e9d61249cf5df537ec5fc479a9d0bfa32592b5e69094caa887ff265ec716",
+    "benchmark-p4JWfl/timing-vFbHbE/2-analyzer.json": "e608d6d6caa3e03e6b86c4610dd5c7eeed689858f6d3f7ffc5b1caf133f81cd6",
+    "benchmark-p4JWfl/timing-vFbHbE/2-analyzer.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "benchmark-p4JWfl/timing-vFbHbE/2-semgrep.json": "29233568ec99827cb935d911a9019c2e4425b59fa7d8926062d38db4f5c516d8",
+    "benchmark-p4JWfl/timing-vFbHbE/2-semgrep.log": "3191e9d61249cf5df537ec5fc479a9d0bfa32592b5e69094caa887ff265ec716",
+    "benchmark-p4JWfl/timing-vFbHbE/3-analyzer.json": "e608d6d6caa3e03e6b86c4610dd5c7eeed689858f6d3f7ffc5b1caf133f81cd6",
+    "benchmark-p4JWfl/timing-vFbHbE/3-analyzer.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "benchmark-p4JWfl/timing-vFbHbE/3-semgrep.json": "1c5942dacb89220667fdaa5b41c2213b2bbb811d0a03133b6b160853e3d3ddf8",
+    "benchmark-p4JWfl/timing-vFbHbE/3-semgrep.log": "3191e9d61249cf5df537ec5fc479a9d0bfa32592b5e69094caa887ff265ec716",
+    "benchmark-p4JWfl/timing-vFbHbE/4-analyzer.json": "b158b1c8a7875ef3352344602fb499ac21544f78f0c186e6646025031a8d1327",
+    "benchmark-p4JWfl/timing-vFbHbE/4-analyzer.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "benchmark-p4JWfl/timing-vFbHbE/4-semgrep.json": "c7ff3bc5d528d484b44911fa293d3c7493e165f9509f07f736d11e58ec7de435",
+    "benchmark-p4JWfl/timing-vFbHbE/4-semgrep.log": "3191e9d61249cf5df537ec5fc479a9d0bfa32592b5e69094caa887ff265ec716",
+    "benchmark-p4JWfl/timing-vFbHbE/5-analyzer.json": "c82f8818d0f012f265154d911ab5e2ced500679838e634e080852b7e3eefe016",
+    "benchmark-p4JWfl/timing-vFbHbE/5-analyzer.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "benchmark-p4JWfl/timing-vFbHbE/5-semgrep.json": "82d1cd28395cf98e73235e1d70d2ff186cd025452db24be8fb4ac80bec486500",
+    "benchmark-p4JWfl/timing-vFbHbE/5-semgrep.log": "3191e9d61249cf5df537ec5fc479a9d0bfa32592b5e69094caa887ff265ec716",
+    "benchmark-p4JWfl/timing-vFbHbE/timing-results.json": "544e676957e7028327ed367cca933cb454653c8d2f126aaa217973020e3d0c2e",
+    "regras-selecionadas.txt": "5b40e4260e2e562daaf98e359d27069e3b3959b5e01b9db27cf8dfdb7a590a60"
+  }
+}

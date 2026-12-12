@@ -1,0 +1,15 @@
+javascript/browser/security/dom-based-xss.yaml
+javascript/browser/security/insecure-innerhtml.yaml
+javascript/browser/security/eval-detected.yaml
+javascript/lang/security/detect-eval-with-expression.yaml
+typescript/react/security/audit/react-dangerouslysetinnerhtml.yaml
+javascript/vue/security/audit/xss/templates/avoid-v-html.yaml
+typescript/angular/security/audit/angular-domsanitizer.yaml
+javascript/browser/security/insecure-document-method.yaml
+javascript/jquery/security/audit/jquery-insecure-method.yaml
+javascript/jquery/security/audit/jquery-insecure-selector.yaml
+javascript/jquery/security/audit/prohibit-jquery-html.yaml
+typescript/react/security/audit/react-unsanitized-method.yaml
+typescript/react/security/audit/react-unsanitized-property.yaml
+javascript/browser/security/open-redirect-from-function.yaml
+javascript/browser/security/open-redirect.yaml

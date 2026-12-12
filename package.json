@@ -1,0 +1,45 @@
+{
+  "name": "@crocolaris/xss-analyzer",
+  "version": "2.0.0",
+  "description": "Framework-agnostic static analysis (SAST) library for DOM-based XSS detection via AST traversal and taint analysis.",
+  "main": "dist/index.js",
+  "bin": {
+    "sast-xss": "dist/cli.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "node scripts/build.js",
+    "clean": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\"",
+    "scan": "node dist/cli.js",
+    "prepublishOnly": "npm run build",
+    "clean:tests": "node -e \"require('node:fs').rmSync('.test-dist', { recursive: true, force: true })\"",
+    "test": "npm run build && npm run clean:tests && tsc -p tsconfig.test.json && node --test .test-dist/tests/*.test.js"
+  },
+  "keywords": [
+    "sast",
+    "xss",
+    "dom-xss",
+    "taint-analysis",
+    "security",
+    "ast",
+    "visitor-pattern"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@vue/compiler-dom": "^3.5.40",
+    "@vue/compiler-sfc": "^3.5.40",
+    "typescript": "^5.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.1.1",
+    "esbuild": "^0.28.1"
+  }
+}

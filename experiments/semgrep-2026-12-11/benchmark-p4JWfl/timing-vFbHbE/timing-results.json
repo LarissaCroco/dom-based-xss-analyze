@@ -1,0 +1,72 @@
+[
+  {
+    "round": 1,
+    "tool": "semgrep",
+    "seconds": 2.589463,
+    "findings": 24,
+    "exitCode": 0
+  },
+  {
+    "round": 1,
+    "tool": "analyzer",
+    "seconds": 0.356483,
+    "findings": 26,
+    "exitCode": 1
+  },
+  {
+    "round": 2,
+    "tool": "analyzer",
+    "seconds": 0.354797,
+    "findings": 26,
+    "exitCode": 1
+  },
+  {
+    "round": 2,
+    "tool": "semgrep",
+    "seconds": 2.274789,
+    "findings": 24,
+    "exitCode": 0
+  },
+  {
+    "round": 3,
+    "tool": "semgrep",
+    "seconds": 2.296837,
+    "findings": 24,
+    "exitCode": 0
+  },
+  {
+    "round": 3,
+    "tool": "analyzer",
+    "seconds": 0.346785,
+    "findings": 26,
+    "exitCode": 1
+  },
+  {
+    "round": 4,
+    "tool": "analyzer",
+    "seconds": 0.335882,
+    "findings": 26,
+    "exitCode": 1
+  },
+  {
+    "round": 4,
+    "tool": "semgrep",
+    "seconds": 2.288783,
+    "findings": 24,
+    "exitCode": 0
+  },
+  {
+    "round": 5,
+    "tool": "semgrep",
+    "seconds": 2.342636,
+    "findings": 24,
+    "exitCode": 0
+  },
+  {
+    "round": 5,
+    "tool": "analyzer",
+    "seconds": 0.349067,
+    "findings": 26,
+    "exitCode": 1
+  }
+]

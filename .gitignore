@@ -1,0 +1,28 @@
+# node_modules
+node_modules/
+
+# dist
+dist/
+
+# macOS
+.DS_Store
+
+# logs
+*.log
+
+# exceção: run.log/stderr.log fazem parte da evidência do corpus (exit code
+# e duração por projeto, ver scripts/corpus/README.md)
+!scripts/corpus/results/**/*.log
+
+# env
+.env
+
+# editors
+.vscode/
+.idea/
+
+# test coverage
+coverage/
+
+# Compiled tests
+/.test-dist/
