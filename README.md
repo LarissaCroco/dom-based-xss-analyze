@@ -1,8 +1,8 @@
-# @crocolaris/xss-analyzer
+# @crocolaris/dom-based-xss-analyzer
 
-[![npm version](https://img.shields.io/npm/v/@crocolaris/xss-analyzer.svg)](https://www.npmjs.com/package/@crocolaris/xss-analyzer)
-[![license](https://img.shields.io/npm/l/@crocolaris/xss-analyzer.svg)](LICENSE)
-[![node](https://img.shields.io/node/v/@crocolaris/xss-analyzer.svg)](package.json)
+[![npm version](https://img.shields.io/npm/v/@crocolaris/dom-based-xss-analyzer.svg)](https://www.npmjs.com/package/@crocolaris/dom-based-xss-analyzer)
+[![license](https://img.shields.io/npm/l/@crocolaris/dom-based-xss-analyzer.svg)](LICENSE)
+[![node](https://img.shields.io/node/v/@crocolaris/dom-based-xss-analyzer.svg)](package.json)
 
 Ferramenta de análise estática de código (SAST) voltada à identificação de potenciais vulnerabilidades **DOM-based XSS** em JavaScript e TypeScript, com suporte a padrões específicos dos ecossistemas Angular, React, Vue e jQuery.
 
@@ -24,7 +24,7 @@ A análise possui caráter exclusivamente diagnóstico, sem modificar o código-
 ## Instalação
 
 ```bash
-npm install --save-dev @crocolaris/xss-analyzer
+npm install --save-dev @crocolaris/dom-based-xss-analyzer
 ```
 
 ## Uso
@@ -117,8 +117,6 @@ A ferramenta é estritamente local e não interativa:
 - **Nada escrito em disco** pela ferramenta — o relatório só vira arquivo se você redirecionar a saída.
 - **Nenhum prompt.** O comportamento é idêntico em terminal e em CI.
 
-> Versões `1.x` incluíam um envio opt-in de métricas agregadas para uma pesquisa acadêmica. Isso foi **removido** na `2.0.0` — não desativado por flag, removido do código.
-
 ## Disponibilidade e rastreabilidade experimental
 
 Esta distribuição reúne a implementação do analisador,
@@ -136,10 +134,13 @@ preservada no repositório privado de desenvolvimento.
 O manifesto SHA-256 registra 50 arquivos cujo conteúdo
 corresponde à revisão experimental original.
 
-A integridade desses arquivos pode ser verificada
-a partir da raiz deste repositório:
+A revisão acadêmica está preservada na tag `tcc-2026`.
+A verificação do manifesto deve ser realizada nessa revisão,
+pois versões posteriores podem conter alterações nos arquivos.
 
-    shasum -a 256 -c REVISAO-EXPERIMENTAL.sha256
+    DIRETORIO=$(mktemp -d)
+    git archive tcc-2026 | tar -x -C "$DIRETORIO"
+    (cd "$DIRETORIO" && shasum -a 256 -c REVISAO-EXPERIMENTAL.sha256)
 
 A distribuição pública possui histórico Git independente
 do repositório privado de desenvolvimento.

@@ -158,11 +158,11 @@ Para obter os números de verdade, rode sobre código anotado (ver
 
 ## Execução 100% local (sem telemetria)
 
-A partir da **v2.0.0** a ferramenta é estritamente local. Não existe módulo
+A ferramenta é estritamente local. Não existe módulo
 de telemetria, envio para API, prompt de consentimento, chave de ingestão,
 fallback local de payload nem link de pesquisa no fim do scan.
 
-Garantias de design da v2:
+Características de privacidade da implementação:
 
 - **Zero rede.** O CLI não faz nenhuma chamada `fetch`/HTTP. O único I/O é
   leitura dos arquivos-alvo e escrita no stdout/stderr.
@@ -172,13 +172,6 @@ Garantias de design da v2:
   `OUTPUT_FILE` do container.
 - **Zero prompt.** Toda execução é não-interativa, com ou sem `--json`, em
   TTY ou em CI. O comportamento é idêntico nos dois casos.
-- **Sem variáveis de ambiente de telemetria.** `SAST_TELEMETRY_KEY` não
-  existe mais e é ignorada se estiver setada.
-
-Histórico: a v1.x tinha um `src/telemetry/TelemetryClient.ts` opt-in
-(payload agregado, mostrado antes de perguntar, enviado só com confirmação
-explícita). O módulo inteiro, o mapa `RULE_ID_TO_SINK_TYPE` e o endpoint
-foram removidos nesta versão — não desativados por flag, removidos do código.
 
 ## Limitações conhecidas
 

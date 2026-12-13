@@ -1,7 +1,7 @@
 {
-  "name": "@crocolaris/xss-analyzer",
-  "version": "2.0.0",
-  "description": "Framework-agnostic static analysis (SAST) library for DOM-based XSS detection via AST traversal and taint analysis.",
+  "name": "@crocolaris/dom-based-xss-analyzer",
+  "version": "1.0.0",
+  "description": "Static analysis tool for detecting potential DOM-based XSS vulnerabilities in JavaScript and TypeScript using AST-based taint analysis, with support for React, Angular, Vue, and jQuery.",
   "main": "dist/index.js",
   "bin": {
     "sast-xss": "dist/cli.js"
@@ -21,13 +21,21 @@
     "test": "npm run build && npm run clean:tests && tsc -p tsconfig.test.json && node --test .test-dist/tests/*.test.js"
   },
   "keywords": [
-    "sast",
     "xss",
-    "dom-xss",
-    "taint-analysis",
+    "dom-based-xss",
+    "sast",
+    "static-analysis",
     "security",
+    "application-security",
     "ast",
-    "visitor-pattern"
+    "taint-analysis",
+    "javascript",
+    "typescript",
+    "react",
+    "angular",
+    "vue",
+    "jquery",
+    "cli"
   ],
   "license": "MIT",
   "engines": {
@@ -41,5 +49,9 @@
   "devDependencies": {
     "@types/node": "^26.1.1",
     "esbuild": "^0.28.1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/LarissaCroco/dom-based-xss-analyze.git"
   }
 }
